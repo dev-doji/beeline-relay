@@ -1,5 +1,30 @@
 # Beeline
 
+## Stop-loss preview demo (homepage since 2026-12-13)
+
+[usebeeline.xyz](https://usebeeline.xyz) now presents **Beeline stop-loss preview**: see how much USDC a Solana position could fetch and when the exit quote deteriorates. The demo at [/demo](https://usebeeline.xyz/demo) needs no API keys, database, wallet or funds.
+
+| Part | State |
+|---|---|
+| Demo dashboard: sample wallet (SOL and a made-up thin token), exit preview, rule form, alerts, timeline, three replays | ✅ Works, **on fixture data only**. Every price, quote, pool and event is made up and labelled. Runs in the browser (`beeline-web/lib/stoploss`); nothing is saved. |
+| Live read-only mode (Phantom address, Solana RPC, CoinGecko Onchain pools, Jupiter quotes), Go monitoring, PostgreSQL persistence | ❌ Not built |
+| Real stop-loss orders (Jupiter Trigger V2) | ❌ Not built. In a later release a user would authorize a deposit, then the trigger, fill, cancellation and withdrawal are each separate steps. |
+
+Run it and check it:
+
+```bash
+cd beeline-web
+pnpm install
+pnpm test        # 12 replay, rule and no-signing tests (Node 22.18 or newer)
+pnpm dev         # http://localhost:3000/demo
+```
+
+Demo script (about a minute): keep **Blocked fill** and SOL, press **Preview exit**, **Arm demo stop**, then **Play**. The quote falls, alerts, the stop triggers at $129 and the 615 USDC quote is blocked by the 625 minimum. Pick **Simulated fill** and repeat: 635 USDC fills. **Bad data, then expiry** shows stale, failed and no-route lookups, none of which triggers a sale.
+
+The rest of this README describes the NEAR payments app, which is still in the repository and reachable at [/chat](https://usebeeline.xyz/chat).
+
+## NEAR payments app
+
 **A point of sale on NEAR for any business, online or in the shop. Payments are tracked, and a vault blocks false or fraudulent ones.**
 
 A business creates an invoice; Beeline signs who gets paid and how much; the link is shared on any app (WhatsApp, Facebook, X, Telegram, LinkedIn, email, SMS, or copied into any DM) or shown as a QR at the counter. The customer, or an AI agent working for them, pays in USDC. A NEAR smart-contract vault pays only that exact payee and amount, once, and every attempt, paid or blocked, is recorded. NEAR Intents is the route for money that starts on another chain (live quotes today; a funded run is not done yet, see the status table).
@@ -15,7 +40,7 @@ AI agents are starting to take paid work, and to pay each other, services and pe
 - **Swarm job escrow**: a hirer funds a job, several member agents are paid from it under their own caps, and what's left goes back only to the hirer.
 - **A Go API** in front of it makes payments idempotent (a retry never pays twice), binds them to signed quotes, tracks them through a server-enforced state machine, and records an append-only event history.
 
-**Try it live:** [usebeeline.xyz](https://usebeeline.xyz) (website, on Vercel) · API: [beeline-api-z3tu.onrender.com/api/v1/health](https://beeline-api-z3tu.onrender.com/api/v1/health) (on Render's free plan: the first request after about 15 minutes idle takes up to a minute while it wakes up). Every payment there is a real NEAR testnet transaction with test USDC.
+**Try it live:** [usebeeline.xyz/chat](https://usebeeline.xyz/chat) (website, on Vercel) · API: [beeline-api-z3tu.onrender.com/api/v1/health](https://beeline-api-z3tu.onrender.com/api/v1/health) (on Render's free plan: the first request after about 15 minutes idle takes up to a minute while it wakes up). Every payment there is a real NEAR testnet transaction with test USDC.
 
 
 > Built for the NEAR Hackathon (1–14 Nov 2026). Tracks: **Real-World Money** (vendor invoice links paid through NEAR Intents), **Agent Economy** (agents that pay and get paid) and **AI Security & Defense** (the vault stops a tricked agent; it answers the call for "Swarm-for-Hire, with guardrails or governance AI review").
@@ -24,9 +49,9 @@ AI agents are starting to take paid work, and to pay each other, services and pe
 
 Captured on 2026-11-13 from the live site ([usebeeline.xyz](https://usebeeline.xyz)), which runs on NEAR testnet with test USDC. The signed-in app (Bee's chat, the invoice list, cash out) is not pictured because it needs an email sign-in code.
 
-| Landing page | Sign in (the start of the app) |
-|---|---|
-| ![Landing page](docs/screenshots/landing.png) | ![Sign-in screen with Bee](docs/screenshots/sign-in.png) |
+| Sign in (the start of the app) |
+|---|
+| ![Sign-in screen with Bee](docs/screenshots/sign-in.png) |
 
 | The customer checkout: one card with the merchant, invoice and amount (a test invoice here; a real-money invoice adds network choice, a QR code and an address to copy, not pictured because real-money invoices are switched off on the live site) | One permanent pay link |
 |---|---|
@@ -133,8 +158,8 @@ cd contracts/agent-vault && cargo test && cd ../..
 # API and NEAR AI client tests. Database integration tests skip unless TEST_DATABASE_URL is set.
 cd beeline-api && go test ./... && cd ..
 
-# Website and Playground: type check and production build
-cd beeline-web && pnpm install && pnpm typecheck && pnpm build && cd ..
+# Website, Playground and stop-loss demo: type check, tests and production build
+cd beeline-web && pnpm install && pnpm typecheck && pnpm test && pnpm build && cd ..
 
 # SDK: build and unit tests (5 tests, no network)
 cd packages/beeline-sdk && pnpm install && pnpm test && cd ../..

@@ -169,6 +169,7 @@
 .pcard:hover { transform: translateY(-3px); border-color: var(--ink); }
 .pcard b { font-family: var(--g); font-weight: 600; font-size: 19px; letter-spacing: -0.03em; }
 .pcard .mono { color: var(--real); }
+.pcard .pnote { margin: 0; color: var(--muted); font-size: 14px; }
 .pstate { display: inline-flex; align-self: flex-start; align-items: center; gap: 5px; font-family: var(--m); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; }
 .pcard.bad .pstate { background: var(--bad-soft); color: var(--bad); }
 .pcard.ok .pstate { background: var(--ok-soft); color: var(--ok); }

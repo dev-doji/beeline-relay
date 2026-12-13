@@ -21,15 +21,14 @@ export function SiteHeader() {
           <i /><i /><i /><i /><i />
         </span>
         <nav className="pnav-links" aria-label="Main">
-          <Link href="/chat">Sign in</Link>
-          <Link href="/attacks">Attack log</Link>
-          <a href="#routes">Share</a>
+          <Link href="/demo">Demo</Link>
+          <Link href="/#how">How it works</Link>
           <a href={REPO_URL} target="_blank" rel="noreferrer">
             GitHub
           </a>
         </nav>
-        <Link href="/chat" className="pbtn dark small pnav-cta">
-          Open the app <ArrowRight size={15} aria-hidden />
+        <Link href="/demo" className="pbtn dark small pnav-cta">
+          Try the demo <ArrowRight size={15} aria-hidden />
         </Link>
       </div>
     </header>
