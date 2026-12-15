@@ -52,8 +52,8 @@ export default function Home() {
             Preview how much USDC your position could fetch, set a stop with a minimum you will accept, and see when your exit quote gets worse.
           </p>
           <div className="lp-cta rise" style={{ animationDelay: "200ms" }}>
-            <Link href="/demo" className="pbtn dark">
-              Try the demo <ArrowRight size={17} aria-hidden />
+            <Link href="/app" className="pbtn dark">
+              Open app <ArrowRight size={17} aria-hidden />
             </Link>
             <a href="#how" className="pbtn">
               How it works
@@ -81,7 +81,7 @@ export default function Home() {
             <span className="cap dim">USDC · fixture</span>
           </div>
 
-          <Link href="https://demo.usebeeline.xyz/app" className="tile t-block pop" style={{ animationDelay: "450ms" }}>
+          <Link href="/app" className="tile t-block pop" style={{ animationDelay: "450ms" }}>
             <span className="l-bigic" aria-hidden>
               <Ban size={20} />
             </span>
@@ -203,8 +203,8 @@ export default function Home() {
             <span>Then decide.</span>
           </h2>
           <div className="lp-cta">
-            <Link href="/demo" className="pbtn honey">
-              Try the demo <ArrowRight size={17} aria-hidden />
+            <Link href="/app" className="pbtn honey">
+              Open app <ArrowRight size={17} aria-hidden />
             </Link>
             <a href={REPO_URL} className="pbtn ghost-btn" target="_blank" rel="noreferrer">
               <Github size={17} aria-hidden /> Source
