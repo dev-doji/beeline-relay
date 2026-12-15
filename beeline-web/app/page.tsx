@@ -81,13 +81,13 @@ export default function Home() {
             <span className="cap dim">USDC · fixture</span>
           </div>
 
-          <Link href="/demo" className="tile t-block pop" style={{ animationDelay: "450ms" }}>
+          <Link href="https://demo.usebeeline.xyz/app" className="tile t-block pop" style={{ animationDelay: "450ms" }}>
             <span className="l-bigic" aria-hidden>
               <Ban size={20} />
             </span>
             <div>
-              <b>Sale blocked</b>
-              <span className="mono">below your 625 minimum · simulated →</span>
+              <b>Price alert reached</b>
+              <span className="mono">track your Solana holdings →</span>
             </div>
           </Link>
         </div>
