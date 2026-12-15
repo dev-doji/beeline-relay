@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function OpenApp() {
-  redirect("https://demo.usebeeline.xyz/app");
+  redirect("https://beeline-mainnet-test.onrender.com/app");
 }
